@@ -1,0 +1,31 @@
+## Assumptions:
+
+- LACC interacts via WebSockets, all communication with the api is done through them. HTTP communication will not be added because it lacks a full-duplex connection.
+- The first frame sent by the sockets will be the authorization "handshake" where the client (Mod, Discord Bot, etc...) authorizes with the api by declaring a name, payload version, and token.
+- The api will respond to the authorization `Handshake` with a success or fail response.
+- If successfully connected, all following message frames should be a `ChatMessage`.
+- All message frames will be sent as json strings.
+- Chat messages should be relayed by the api to all other connections upon successful receipt.
+
+## Json Structures:
+
+### Handshake
+| PropertyName | Type | Description |
+|---|---|---|
+| `name` | `String` | Declares the connecting client's "name" as an identifier |
+| `token` | `String` | Declares the auth token |
+| `version` | `Integer` | Declares the payload version |
+
+### ChatMessage
+| Property         | Type    | Description |
+|------------------|---------|-------------|
+| `sendMode`       | `Int`   | The mode in which the chat message was sent. |
+| `mapName`        | `String`| The name of the map where the message was sent. |
+| `senderName`     | `String`| The name of the message sender. |
+| `senderTribeId`  | `Int`   | The id of the sender's tribe. |
+| `senderTribeName`| `String`| The name of the sender's tribe. |
+| `senderId`       | `String`| The unique id of the sender. |
+| `message`        | `String`| The content of the message. |
+| `timeReceived`   | `Float` | The time when the message was received. |
+| `isAdmin`        | `Boolean`| Indicates if the sender is an admin. |
+| `clusterKey`     | `String`| The key identifying the cluster. |
