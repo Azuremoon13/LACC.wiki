@@ -2,21 +2,28 @@
 
 - LACC interacts via WebSockets, all communication with the api is done through them. HTTP communication will not be added because it lacks a full-duplex connection.
 - The first frame sent by the sockets will be the authorization "handshake" where the client (Mod, Discord Bot, etc...) authorizes with the api by declaring a name, payload version, and token.
-- The api will respond to the authorization `Handshake` with a success or fail response.
+- The api will respond to the authorization `Handshake` with a `HandshakeResult`.
 - If successfully connected, all following message frames should be a `ChatMessage`.
-- All message frames will be sent as json strings.
 - Chat messages should be relayed by the api to all other connections upon successful receipt.
 
-## Json Structures:
+## Message Structures:
 
-### Handshake
+### Handshake (JSON String)
 | PropertyName | Type | Description |
 |---|---|---|
 | `name` | `String` | Declares the connecting client's "name" as an identifier |
 | `token` | `String` | Declares the auth token |
 | `version` | `Integer` | Declares the payload version |
 
-### ChatMessage
+### HandshakeResult (Plaintext String)
+| Response       | Description                     |
+|----------------|---------------------------------|
+| "success"      | Connection OK                   |
+| "fail_server"  | API outdated                    |
+| "fail_client"  | Mod/Client outdated             |
+| "bad_auth"     | Client supplied bad token       |
+
+### ChatMessage (Json String)
 | Property         | Type    | Description |
 |------------------|---------|-------------|
 | `sendMode`       | `Int`   | The mode in which the chat message was sent. |
