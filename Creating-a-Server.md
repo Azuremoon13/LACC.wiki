@@ -9,11 +9,12 @@
 ## Message Structures:
 
 ### Handshake (JSON String)
-| PropertyName | Type | Description |
-|---|---|---|
-| `name` | `String` | Declares the connecting client's "name" as an identifier |
-| `token` | `String` | Declares the auth token |
-| `version` | `Integer` | Declares the payload version |
+| PropertyName | Type      | Description                                              |
+|--------------|-----------|----------------------------------------------------------|
+| `name`       | `String`  | Declares the connecting client's "name" as an identifier |
+| `token`      | `String`  | Declares the auth token                                  |
+| `version`    | `Integer` | Declares the payload version                             |
+| `clusterKey` | `String`  | Declares the cluster id of the connecting client.        |
 
 ### HandshakeResult (Plaintext String)
 | Response       | Description                     |
@@ -24,15 +25,15 @@
 | "bad_auth"     | Client supplied bad token       |
 
 ### ChatMessage (Json String)
-| Property         | Type    | Description |
-|------------------|---------|-------------|
-| `sendMode`       | `Int`   | The mode in which the chat message was sent. |
-| `mapName`        | `String`| The name of the map where the message was sent. |
-| `senderName`     | `String`| The name of the message sender. |
-| `senderTribeId`  | `Int`   | The id of the sender's tribe. |
-| `senderTribeName`| `String`| The name of the sender's tribe. |
-| `senderId`       | `String`| The unique id of the sender. |
-| `message`        | `String`| The content of the message. |
-| `timeReceived`   | `Float` | The time when the message was received. |
-| `isAdmin`        | `Boolean`| Indicates if the sender is an admin. |
-| `clusterKey`     | `String`| The key identifying the cluster. |
+| Property         | Type     | Description |
+|------------------|----------|-------------------------------------------------|
+| `sendMode`       | `Int`    | The mode in which the chat message was sent.    |
+| `mapName`        | `String` | The name of the map where the message was sent. |
+| `senderName`     | `String` | The name of the message sender.                 |
+| `senderTribeId`  | `Int`    | The id of the sender's tribe.                   |
+| `senderTribeName`| `String` | The name of the sender's tribe.                 |
+| `senderId`       | `String` | The unique id of the sender.                    |
+| `message`        | `String` | The content of the message.                     |
+| `timeReceived`   | `Float`  | The time when the message was received.         |
+| `isAdmin`        | `Boolean`| Indicates if the sender is an admin.            |
+| `clusterKey`     | `String` | The key identifying the cluster.                |
