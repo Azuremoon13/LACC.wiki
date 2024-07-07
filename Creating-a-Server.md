@@ -1,7 +1,7 @@
 ## Assumptions:
 
 - LACC interacts via WebSockets, all communication with the api is done through them. HTTP communication will not be added because it lacks a full-duplex connection.
-- The first frame sent by the sockets will be the authorization "handshake" where the client (Mod, Discord Bot, etc...) authorizes with the api by declaring a name, payload version, and token.
+- The first frame sent by the sockets will be the authorization "handshake" where the client (Mod, Discord Bot, etc...) authorizes with the api by declaring a name, payload version, token and cluster key.
 - The api will respond to the authorization `Handshake` with a `HandshakeResult`.
 - If successfully connected, all following message frames should be a `ChatMessage`.
 - Chat messages should be relayed by the api to all other connections upon successful receipt.
