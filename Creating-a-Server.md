@@ -37,3 +37,4 @@
 | `timeReceived`   | `Float`  | The time when the message was received.         |
 | `isAdmin`        | `Boolean`| Indicates if the sender is an admin.            |
 | `clusterKey`     | `String` | The key identifying the cluster.                |
+| `platformPlayerName`     | `String` | The name provided by the platform       |
