@@ -38,3 +38,4 @@
 | `isAdmin`        | `Boolean`| Indicates if the sender is an admin.            |
 | `clusterKey`     | `String` | The key identifying the cluster.                |
 | `platformPlayerName`     | `String` | The name provided by the platform       |
+| `mapColour`      | `String` | The r,g,b,a value for map colour                |
